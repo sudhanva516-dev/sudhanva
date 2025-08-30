@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Simple Multi-Section Website</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #0077cc;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    nav {
+      background-color: #005fa3;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 10px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    section {
+      display: none;
+      padding: 2rem;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    footer {
+      background-color: #f1f1f1;
+      padding: 1rem;
+      text-align: center;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Welcome to Our Website</h1>
+  </header>
+
+  <nav>
+    <a onclick="showSection('home')">Home</a>
+    <a onclick="showSection('terms')">T&C</a>
+    <a onclick="showSection('privacy')">Privacy Policy</a>
+    <a onclick="showSection('contact')">Contact Us</a>
+  </nav>
+
+  <main>
+    <section id="home" class="active">
+      <h2>Home</h2>
+      <p>Welcome to our website. We are glad to have you here!</p>
+    </section>
+
+    <section id="terms">
+      <h2>Terms & Conditions</h2>
+      <p>These are the terms and conditions for using our website...</p>
+    </section>
+
+    <section id="privacy">
+      <h2>Privacy Policy</h2>
+      <p>Your privacy is important to us. This policy explains how we handle your data...</p>
+    </section>
+
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <p>You can reach us via email at: contact@example.com</p>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 YourCompany. All rights reserved.
+  </footer>
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll("section").forEach(section => {
+        section.classList.remove("active");
+      });
+      document.getElementById(id).classList.add("active");
+    }
+  </script>
+
+</body>
+</html>
